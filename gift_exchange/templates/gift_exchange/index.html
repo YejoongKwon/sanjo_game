@@ -1,0 +1,66 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>시크릿 산타 게임</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <div class="container">
+        <h1>🎅 시크릿 산타 🎁</h1>
+
+        <div class="friends-section">
+            <h2>참가자</h2>
+            <div class="friends-list">
+                {% for friend in friends %}
+                    <div class="friend-card">{{ friend }}</div>
+                {% endfor %}
+            </div>
+        </div>
+
+        {% if not my_receiver %}
+        <div class="name-input-section">
+            <h2>당신의 이름을 입력하세요</h2>
+            <form method="post" class="name-form">
+                {% csrf_token %}
+                <input type="text" name="name" class="name-input" placeholder="이름 입력" required autofocus>
+                <button type="submit" class="submit-btn">
+                    확인 🎲
+                </button>
+            </form>
+            {% if error_message %}
+            <p class="error-text">{{ error_message }}</p>
+            {% endif %}
+            <p class="info-text">
+                위 참가자 중 본인의 이름을 정확하게 입력해주세요!<br>
+                누구에게 선물을 줄지 확인할 수 있습니다.
+            </p>
+        </div>
+        {% endif %}
+
+        {% if my_receiver %}
+        <div class="results-section">
+            <h2>🎉 {{ entered_name }}님의 선물 받을 사람 🎉</h2>
+            <div class="result-box">
+                <div class="big-name">{{ entered_name }}</div>
+                <div class="big-arrow">⬇</div>
+                <div class="receiver-name">{{ my_receiver }}</div>
+            </div>
+            <p class="secret-text">
+                🤫 이 정보는 비밀입니다! 다른 사람에게 알리지 마세요.
+            </p>
+            <div class="action-buttons">
+                <button onclick="window.location.href='/';" class="back-btn">
+                    다른 사람 확인하기
+                </button>
+                <button onclick="if(confirm('정말로 매칭을 초기화하시겠습니까?')) window.location.href='/?reset=true';" class="reset-btn">
+                    게임 초기화
+                </button>
+            </div>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
